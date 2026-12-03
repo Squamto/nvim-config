@@ -16,7 +16,7 @@ local servers = {
   },
   nil_ls = {},
   ocamllsp = {},
-  basedpyright = {},
+  pyright = {},
   jsonls = {
     cmd = { 'vscode-json-languageserver', '--stdio' },
   },

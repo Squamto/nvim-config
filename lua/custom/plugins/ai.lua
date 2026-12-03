@@ -3,11 +3,23 @@ return {
     lazy = false,
     "supermaven-inc/supermaven-nvim",
     opts = {}
-  }
-  -- {
-  --   "github/copilot.vim",
-  --   lazy = false,
-  -- }
+  },
+  {
+    {
+      "CopilotC-Nvim/CopilotChat.nvim",
+      dependencies = {
+        { "nvim-lua/plenary.nvim", branch = "master" },
+      },
+      build = "make tiktoken",
+      opts = {
+        -- See Configuration section for options
+      },
+    },
+  },
+  {
+    "github/copilot.vim",
+    lazy = false,
+  },
   -- {
   --   "olimorris/codecompanion.nvim",
   --   opts = {
