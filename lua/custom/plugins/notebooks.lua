@@ -59,16 +59,23 @@ if true then
       --   vim.g.molten_auto_open_output = false
       -- end
     },
-    {
-      "goerz/jupytext.nvim",
-      lazy = false,
-
+    { -- directly open ipynb files as quarto docuements
+      -- and convert back behind the scenes
+      'GCBallesteros/jupytext.nvim',
       opts = {
-        format = "markdown",
-        update = true,
-        autosync = true,
-        handle_url_schemes = true,
-      }
+        custom_language_formatting = {
+          python = {
+            extension = 'qmd',
+            style = 'quarto',
+            force_ft = 'quarto',
+          },
+          r = {
+            extension = 'qmd',
+            style = 'quarto',
+            force_ft = 'quarto',
+          },
+        },
+      },
     },
     {
       "quarto-dev/quarto-nvim",
